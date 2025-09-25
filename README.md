@@ -47,23 +47,23 @@ wp plugin install image-mockup-maker --activate
 
 ```php
 // Basic placeholder
-[placeholder size="400x300"]
+[imgmkp_placeholder size="400x300"]
 
 // Custom colors and text
-[placeholder width="500" height="200" bg="ff0000" color="ffffff" text="Custom Text"]
+[imgmkp_placeholder width="500" height="200" bg="ff0000" color="ffffff" text="Custom Text"]
 
 // Different format
-[placeholder size="300x200" format="jpg" alt="My placeholder"]
+[imgmkp_placeholder size="300x200" format="jpg" alt="My placeholder"]
 ```
 
 ### Using REST API
 
 ```bash
 # Basic placeholder
-GET /wp-json/image-mockup-maker/v1/generate/400x300
+GET /wp-json/imgmkp/v1/generate/400x300
 
 # With custom parameters
-GET /wp-json/image-mockup-maker/v1/generate/500x200?bg=ff0000&color=ffffff&text=Hello%20World
+GET /wp-json/imgmkp/v1/generate/500x200?bg=ff0000&color=ffffff&text=Hello%20World
 ```
 
 ## 📖 Documentation
@@ -86,7 +86,7 @@ GET /wp-json/image-mockup-maker/v1/generate/500x200?bg=ff0000&color=ffffff&text=
 
 #### Generate Placeholder Image
 
-**Endpoint:** `GET /wp-json/image-mockup-maker/v1/generate/{dimensions}`
+**Endpoint:** `GET /wp-json/imgmkp/v1/generate/{dimensions}`
 
 **Parameters:**
 - `dimensions` (required): Format "WIDTHxHEIGHT" (e.g., "400x300")
@@ -98,13 +98,13 @@ GET /wp-json/image-mockup-maker/v1/generate/500x200?bg=ff0000&color=ffffff&text=
 **Example Requests:**
 ```bash
 # Basic 400x300 PNG
-curl "https://yoursite.com/wp-json/image-mockup-maker/v1/generate/400x300"
+curl "https://yoursite.com/wp-json/imgmkp/v1/generate/400x300"
 
 # Red background with white text
-curl "https://yoursite.com/wp-json/image-mockup-maker/v1/generate/500x200?bg=ff0000&color=ffffff"
+curl "https://yoursite.com/wp-json/imgmkp/v1/generate/500x200?bg=ff0000&color=ffffff"
 
 # Custom text and JPEG format
-curl "https://yoursite.com/wp-json/image-mockup-maker/v1/generate/300x200?text=Hello%20World&format=jpg"
+curl "https://yoursite.com/wp-json/imgmkp/v1/generate/300x200?text=Hello%20World&format=jpg"
 ```
 
 ### Admin Settings
