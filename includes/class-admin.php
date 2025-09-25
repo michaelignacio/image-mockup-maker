@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class Image_Mockup_Maker_Admin {
+class IMGMKP_Admin {
 
     public function __construct() {
         add_action('admin_menu', array($this, 'add_admin_menu'));
@@ -16,27 +16,27 @@ class Image_Mockup_Maker_Admin {
             'Image Mockup Maker Settings',
             'Image Mockup Maker',
             'manage_options',
-            'image-mockup-maker',
+            'imgmkp-settings',
             array($this, 'admin_page')
         );
     }
 
     public function admin_init() {
-        register_setting('image_mockup_maker_options', 'image_mockup_maker_options', array($this, 'sanitize_options'));
+        register_setting('imgmkp_options', 'imgmkp_options', array($this, 'sanitize_options'));
 
         add_settings_section(
-            'image_mockup_maker_main',
+            'imgmkp_main',
             'Main Settings',
             array($this, 'main_section_callback'),
-            'image-mockup-maker'
+            'imgmkp-settings'
         );
 
         add_settings_field(
             'default_width',
             'Default Width',
             array($this, 'number_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'default_width', 'description' => 'Default width for placeholders when not specified')
         );
 
@@ -44,8 +44,8 @@ class Image_Mockup_Maker_Admin {
             'default_height',
             'Default Height',
             array($this, 'number_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'default_height', 'description' => 'Default height for placeholders when not specified')
         );
 
@@ -53,8 +53,8 @@ class Image_Mockup_Maker_Admin {
             'default_background_color',
             'Default Background Color',
             array($this, 'color_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'default_background_color', 'description' => 'Default background color (hex without #)')
         );
 
@@ -62,8 +62,8 @@ class Image_Mockup_Maker_Admin {
             'default_text_color',
             'Default Text Color',
             array($this, 'color_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'default_text_color', 'description' => 'Default text color (hex without #)')
         );
 
@@ -71,8 +71,8 @@ class Image_Mockup_Maker_Admin {
             'show_dimensions',
             'Show Dimensions',
             array($this, 'checkbox_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'show_dimensions', 'description' => 'Show dimensions text on placeholder images')
         );
 
@@ -80,8 +80,8 @@ class Image_Mockup_Maker_Admin {
             'max_width',
             'Maximum Width',
             array($this, 'number_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'max_width', 'description' => 'Maximum allowed width for generated images')
         );
 
@@ -89,8 +89,8 @@ class Image_Mockup_Maker_Admin {
             'max_height',
             'Maximum Height',
             array($this, 'number_field_callback'),
-            'image-mockup-maker',
-            'image_mockup_maker_main',
+            'imgmkp-settings',
+            'imgmkp_main',
             array('field' => 'max_height', 'description' => 'Maximum allowed height for generated images')
         );
     }
@@ -100,27 +100,27 @@ class Image_Mockup_Maker_Admin {
     }
 
     public function number_field_callback($args) {
-        $options = get_option('image_mockup_maker_options');
+        $options = get_option('imgmkp_options');
         $value = $options[$args['field']] ?? '';
-        echo '<input type="number" name="image_mockup_maker_options[' . esc_attr($args['field']) . ']" value="' . esc_attr($value) . '" min="1" />';
+        echo '<input type="number" name="imgmkp_options[' . esc_attr($args['field']) . ']" value="' . esc_attr($value) . '" min="1" />';
         if (isset($args['description'])) {
             echo '<p class="description">' . esc_html($args['description']) . '</p>';
         }
     }
 
     public function color_field_callback($args) {
-        $options = get_option('image_mockup_maker_options');
+        $options = get_option('imgmkp_options');
         $value = $options[$args['field']] ?? '';
-        echo '<input type="text" name="image_mockup_maker_options[' . esc_attr($args['field']) . ']" value="' . esc_attr($value) . '" pattern="^[0-9a-fA-F]{6}$" />';
+        echo '<input type="text" name="imgmkp_options[' . esc_attr($args['field']) . ']" value="' . esc_attr($value) . '" pattern="^[0-9a-fA-F]{6}$" />';
         if (isset($args['description'])) {
             echo '<p class="description">' . esc_html($args['description']) . '</p>';
         }
     }
 
     public function checkbox_field_callback($args) {
-        $options = get_option('image_mockup_maker_options');
+        $options = get_option('imgmkp_options');
         $value = isset($options[$args['field']]) ? $options[$args['field']] : false;
-        echo '<input type="checkbox" name="image_mockup_maker_options[' . esc_attr($args['field']) . ']" value="1" ' . checked(1, $value, false) . ' />';
+        echo '<input type="checkbox" name="imgmkp_options[' . esc_attr($args['field']) . ']" value="1" ' . checked(1, $value, false) . ' />';
         if (isset($args['description'])) {
             echo '<p class="description">' . esc_html($args['description']) . '</p>';
         }
@@ -166,8 +166,8 @@ class Image_Mockup_Maker_Admin {
             <h1>Image Mockup Maker Settings</h1>
             <form method="post" action="options.php">
                 <?php
-                settings_fields('image_mockup_maker_options');
-                do_settings_sections('image-mockup-maker');
+                settings_fields('imgmkp_options');
+                do_settings_sections('imgmkp-settings');
                 submit_button();
                 ?>
             </form>
@@ -175,13 +175,13 @@ class Image_Mockup_Maker_Admin {
             <div class="card">
                 <h2>Usage Examples</h2>
                 <h3>Shortcode Usage:</h3>
-                <code>[placeholder size="400x300"]</code><br>
-                <code>[placeholder width="500" height="200" bg="ff0000" color="ffffff"]</code><br>
-                <code>[placeholder size="300" text="Custom Text" format="jpg"]</code>
+                <code>[imgmkp_placeholder size="400x300"]</code><br>
+                <code>[imgmkp_placeholder width="500" height="200" bg="ff0000" color="ffffff"]</code><br>
+                <code>[imgmkp_placeholder size="300" text="Custom Text" format="jpg"]</code>
 
                 <h3>Direct URL Usage:</h3>
-                <code><?php echo esc_url(rest_url('image-mockup-maker/v1/generate/400x300')); ?></code><br>
-                <code><?php echo esc_url(rest_url('image-mockup-maker/v1/generate/500x200?bg=ff0000&color=ffffff')); ?></code>
+                <code><?php echo esc_url(rest_url('imgmkp/v1/generate/400x300')); ?></code><br>
+                <code><?php echo esc_url(rest_url('imgmkp/v1/generate/500x200?bg=ff0000&color=ffffff')); ?></code>
             </div>
         </div>
         <?php

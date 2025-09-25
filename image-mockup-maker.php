@@ -20,17 +20,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('IMAGE_MOCKUP_MAKER_VERSION', '1.0.0');
-define('IMAGE_MOCKUP_MAKER_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('IMAGE_MOCKUP_MAKER_PLUGIN_PATH', plugin_dir_path(__FILE__));
+define('IMGMKP_VERSION', '1.0.0');
+define('IMGMKP_PLUGIN_URL', plugin_dir_url(__FILE__));
+define('IMGMKP_PLUGIN_PATH', plugin_dir_path(__FILE__));
 
-require_once IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'includes/class-image-mockup-maker.php';
+require_once IMGMKP_PLUGIN_PATH . 'includes/class-image-mockup-maker.php';
 
-function image_mockup_maker_init() {
-    Image_Mockup_Maker::get_instance();
+function imgmkp_init_plugin() {
+    IMGMKP_Main_Plugin::get_instance();
 }
 
-register_activation_hook(__FILE__, array('Image_Mockup_Maker', 'activate'));
-register_deactivation_hook(__FILE__, array('Image_Mockup_Maker', 'deactivate'));
+register_activation_hook(__FILE__, array('IMGMKP_Main_Plugin', 'activate'));
+register_deactivation_hook(__FILE__, array('IMGMKP_Main_Plugin', 'deactivate'));
 
-add_action('plugins_loaded', 'image_mockup_maker_init');
+add_action('plugins_loaded', 'imgmkp_init_plugin');

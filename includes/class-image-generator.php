@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class Image_Generator {
+class IMGMKP_Image_Generator {
 
     public function create_placeholder_image($width, $height, $bg_color, $text_color, $format, $custom_text = '') {
         if (!extension_loaded('gd')) {
@@ -21,7 +21,7 @@ class Image_Generator {
 
         imagefill($image, 0, 0, $bg);
 
-        $options = get_option('image_mockup_maker_options', array());
+        $options = get_option('imgmkp_options', array());
         $show_dimensions = $options['show_dimensions'] ?? true;
 
         if ($show_dimensions || !empty($custom_text)) {
@@ -90,8 +90,8 @@ class Image_Generator {
 
     private function get_font_path() {
         $font_paths = array(
-            IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'assets/fonts/OpenSans-VariableFont_wdth,wght.ttf',
-            IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'assets/fonts/arial.ttf',
+            IMGMKP_PLUGIN_PATH . 'assets/fonts/OpenSans-VariableFont_wdth,wght.ttf',
+            IMGMKP_PLUGIN_PATH . 'assets/fonts/arial.ttf',
             get_template_directory() . '/assets/fonts/inter/Inter-VariableFont_slnt,wght.ttf',
             get_stylesheet_directory() . '/assets/fonts/inter/Inter-VariableFont_slnt,wght.ttf'
         );

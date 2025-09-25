@@ -4,11 +4,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-require_once IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'includes/class-image-generator.php';
-require_once IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'includes/class-rest-api.php';
-require_once IMAGE_MOCKUP_MAKER_PLUGIN_PATH . 'includes/class-admin.php';
+require_once IMGMKP_PLUGIN_PATH . 'includes/class-image-generator.php';
+require_once IMGMKP_PLUGIN_PATH . 'includes/class-rest-api.php';
+require_once IMGMKP_PLUGIN_PATH . 'includes/class-admin.php';
 
-class Image_Mockup_Maker {
+class IMGMKP_Main_Plugin {
 
     private static $instance = null;
     private $rest_api;
@@ -27,13 +27,13 @@ class Image_Mockup_Maker {
     }
 
     public function init() {
-        $this->image_generator = new Image_Generator();
-        $this->rest_api = new Image_Mockup_Maker_REST_API();
+        $this->image_generator = new IMGMKP_Image_Generator();
+        $this->rest_api = new IMGMKP_REST_API();
 
-        add_shortcode('placeholder', array($this, 'placeholder_shortcode'));
+        add_shortcode('imgmkp_placeholder', array($this, 'placeholder_shortcode'));
 
         if (is_admin()) {
-            $this->admin = new Image_Mockup_Maker_Admin();
+            $this->admin = new IMGMKP_Admin();
         }
     }
 
@@ -58,7 +58,7 @@ class Image_Mockup_Maker {
             }
         }
 
-        $options = get_option('image_mockup_maker_options', array());
+        $options = get_option('imgmkp_options', array());
 
         $width = !empty($atts['width']) ? intval($atts['width']) : ($options['default_width'] ?? 300);
         $height = !empty($atts['height']) ? intval($atts['height']) : ($options['default_height'] ?? 200);
@@ -85,7 +85,7 @@ class Image_Mockup_Maker {
             'text' => $params['text'] ?? ''
         ));
 
-        $url = rest_url('image-mockup-maker/v1/generate/' . $width . 'x' . $height);
+        $url = rest_url('imgmkp/v1/generate/' . $width . 'x' . $height);
 
         if (!empty($args)) {
             $url = add_query_arg($args, $url);
@@ -106,7 +106,7 @@ class Image_Mockup_Maker {
             'max_height' => 8000
         );
 
-        add_option('image_mockup_maker_options', $default_options);
+        add_option('imgmkp_options', $default_options);
 
         flush_rewrite_rules();
     }

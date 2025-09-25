@@ -4,17 +4,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class Image_Mockup_Maker_REST_API {
+class IMGMKP_REST_API {
 
     private $image_generator;
 
     public function __construct() {
-        $this->image_generator = new Image_Generator();
+        $this->image_generator = new IMGMKP_Image_Generator();
         add_action('rest_api_init', array($this, 'register_routes'));
     }
 
     public function register_routes() {
-        register_rest_route('image-mockup-maker/v1', '/generate/(?P<dimensions>[0-9x]+)', array(
+        register_rest_route('imgmkp/v1', '/generate/(?P<dimensions>[0-9x]+)', array(
             'methods' => 'GET',
             'callback' => array($this, 'generate_placeholder'),
             'permission_callback' => '__return_true',
@@ -54,7 +54,7 @@ class Image_Mockup_Maker_REST_API {
         $width = intval($width);
         $height = intval($height);
 
-        $options = get_option('image_mockup_maker_options', array());
+        $options = get_option('imgmkp_options', array());
         $max_width = $options['max_width'] ?? 8000;
         $max_height = $options['max_height'] ?? 8000;
 
